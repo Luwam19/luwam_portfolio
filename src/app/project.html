@@ -1,0 +1,31 @@
+<header>
+  <nav>
+    <a routerLink="/"><b>LA</b>Luwam Asmelash</a
+    ><a routerLink="/" fragment="projects">← All projects</a>
+  </nav>
+</header>
+@let p=project();
+<main class="case">
+  <small>Citi Bank / Case study 0{{index()+1}}</small>
+  <h1>{{p.title}}</h1>
+  <div class="tags">@for(tag of p.tags;track tag){<em>{{tag}}</em>}</div>
+  <p class="lead">{{p.lead}}</p>
+  <h2>The challenge</h2>
+  <p>{{p.challenge}}</p>
+  <h2>My contribution</h2>
+  <p>{{p.solution}}</p>
+  <ol>
+    @for(step of p.steps;track step){
+    <li>{{step}}</li>
+    }
+  </ol>
+  <h2>What changed</h2>
+  <p>{{p.outcome}}</p>
+  @if(p.slug==='financial-imports'){<app-priority-demo />}
+  <div class="actions">
+    <a routerLink="/" fragment="projects">← Projects</a
+    ><a class="btn" [routerLink]="['/projects',next().slug]"
+      >Next · {{next().title}} →</a
+    >
+  </div>
+</main>

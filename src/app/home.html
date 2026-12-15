@@ -1,0 +1,375 @@
+<header>
+  <nav>
+    <a routerLink="/" fragment="home"> <b>LA</b>Luwam Asmelash</a>
+    <button
+      id="menu"
+      [attr.aria-expanded]="open()"
+      (click)="open.set(!open())"
+      aria-controls="links"
+    >
+      Menu
+    </button>
+    <div
+      id="links"
+      class="links"
+      [class.open]="open()"
+      (click)="open.set(false)"
+    >
+      <a routerLink="/" fragment="about">About</a>
+      <a routerLink="/" fragment="ai">AI Engineering</a>
+      <a routerLink="/" fragment="projects">Projects</a>
+      <a routerLink="/" fragment="experience">Experience</a>
+      <a routerLink="/" fragment="skills">Skills</a>
+      <a routerLink="/" fragment="education">Education</a>
+      <a routerLink="/" fragment="contact">Contact</a>
+    </div>
+    <a class="btn" href="Luwam-Asmelash.pdf" target="_blank">Résumé ↗</a>
+  </nav>
+</header>
+<main>
+  <section id="home">
+    <div class="hero">
+      <div class="intro">
+        <div class="status">
+          Bloomfield, NJ &nbsp; · &nbsp; Open to opportunities
+        </div>
+        <h1>
+          Luwam<br />
+          <span>Asmelash</span>
+        </h1>
+        <div class="role">Senior Angular Developer</div>
+        <p>
+          I build Angular applications for investment teams at Citi. My work
+          helps reviewers catch mistakes in spreadsheets, rank requests and
+          track financial results.
+        </p>
+        <div class="actions">
+          <a class="btn primary" routerLink="/" fragment="projects"
+            >View projects ↓</a
+          >
+          <a class="btn" download href="Luwam-Asmelash.pdf"
+            >Download résumé ↓</a
+          >
+          <a
+            class="btn"
+            href="https://www.linkedin.com/in/luwam-asmelash-a34a92229/"
+            >LinkedIn ↗</a
+          >
+        </div>
+        <canvas artwork aria-hidden="true"> </canvas>
+      </div>
+    </div>
+    <div class="stats">
+      <div><strong>7+</strong>Years in development</div>
+      <div><strong>2</strong>Micro-frontends</div>
+      <div><strong>19 → 21</strong>Angular migration</div>
+      <div><strong>31 → 36</strong>AG Grid upgrade</div>
+    </div>
+  </section>
+  <section id="about" class="grid">
+    <div>
+      <small>About me</small>
+      <h2>
+        How I approach<br />
+        <span>frontend work.</span>
+      </h2>
+    </div>
+    <div>
+      <p>
+        I start with the steps people repeat every day. At Citi, changing the
+        order of investment requests meant manually updating priority numbers. I
+        made the list recalculate those numbers whenever someone moved a request
+        in or out of scope.
+      </p>
+      <p>
+        I also build shared Angular components so teams can reuse the same
+        patterns across applications.
+      </p>
+    </div>
+  </section>
+  <section id="ai">
+    <small>AI engineering</small>
+    <h2>Where I use <span>AI.</span></h2>
+    <div class="grid">
+      <article>
+        <small>01 / GitHub Copilot</small>
+        <h3>Angular migration</h3>
+        <p>
+          I used Copilot during the move from Angular 19 to 21. One part of my
+          work was resolving strict template errors, where a value in a
+          component didn’t match what the template expected.
+        </p>
+      </article>
+      <article>
+        <small>02 / ChatGPT</small>
+        <h3>Debugging</h3>
+        <p>
+          I use ChatGPT to think through possible causes of a bug. For example,
+          when a grid header shifts after an upgrade, is the issue in the theme,
+          a CSS override or the component itself?
+        </p>
+      </article>
+    </div>
+  </section>
+  <section id="projects">
+    <small>Projects / Citi Bank</small>
+    <h2>Selected <span>work.</span></h2>
+    <div class="grid">
+      @for (p of projects;track p.slug){
+      <article>
+        <small>0{{$index+1}} / {{p.tags[0]}}</small>
+        <h3>{{p.title}}</h3>
+        <p>{{p.lead}}</p>
+        <div class="tags">@for(tag of p.tags;track tag){<em>{{tag}}</em>}</div>
+        <a [routerLink]="['/projects',p.slug]">Explore project ↗</a>
+      </article>
+      }
+    </div>
+  </section>
+  <section id="experience">
+    <small>Experience</small>
+    <h2>Career timeline</h2>
+    <div class="timeline">
+      <small>May 2022 – Present</small>
+      <h3>Citi Bank · Senior Full Stack Developer (Angular)</h3>
+      <p>
+        I build investment management tools and work with QA and backend
+        engineers to resolve production issues and support releases through
+        GitLab and Jenkins.
+      </p>
+      <ul>
+        <li>
+          Built editable financial grids with Excel paste, duplicate detection
+          and inline validation.
+        </li>
+        <li>
+          Automated priority changes when users moved requests in or out of
+          scope.
+        </li>
+        <li>
+          Helped upgrade Angular and AG Grid while preserving shared layouts and
+          themes.
+        </li>
+      </ul>
+      <div class="tags">
+        <em>Angular 21</em>
+        <em>TypeScript</em>
+        <em>RxJS</em>
+        <em>AG Grid 36</em>
+        <em>Nx</em>
+        <em>CSS3</em>
+      </div>
+      <br />
+      <small>July 2016 – July 2020</small>
+      <h3>Liya Enterprise Company · Web Developer</h3>
+      <p>
+        I turned designs into responsive JavaScript components, developed shared
+        form validation and connected single-page applications to REST APIs
+        backed by Node.js, Express and MongoDB.
+      </p>
+      <p>
+        I created shared rules for dynamic forms so users could correct errors
+        as they typed. I also implemented desktop and mobile layouts from design
+        specifications.
+      </p>
+      <div class="tags">
+        <em>HTML5</em>
+        <em>CSS3</em>
+        <em>JavaScript</em>
+        <em>Node.js</em>
+        <em>Express</em>
+        <em>MongoDB</em>
+      </div>
+    </div>
+  </section>
+  <section id="skills">
+    <small>Technical skills</small>
+    <h2>Tools I use <span>in practice.</span></h2>
+    <div class="grid">
+      <article>
+        <h3>HTML & CSS</h3>
+        <dl>
+          <dt>HTML5 & CSS3</dt>
+          <dd>
+            I translated design specifications into reusable layouts for desktop
+            and mobile browsers at Liya.
+          </dd>
+          <dt>Responsive design</dt>
+          <dd>
+            I adapt spacing and layout as the viewport changes. This portfolio
+            uses CSS Grid, Flexbox and fluid type.
+          </dd>
+          <dt>AG Grid themes</dt>
+          <dd>
+            I corrected header alignment and theme issues during Citi’s upgrade
+            from AG Grid 31 to 36.
+          </dd>
+          <dt>Accessibility</dt>
+          <dd>
+            I work with WCAG 2.1 guidelines and build forms that explain how to
+            correct invalid entries.
+          </dd>
+        </dl>
+      </article>
+      <article>
+        <h3>Frontend development</h3>
+        <dl>
+          <dt>Angular 21 & TypeScript</dt>
+          <dd>
+            I build typed components, services and multi-step forms for
+            investment teams.
+          </dd>
+          <dt>RxJS & NgRx</dt>
+          <dd>
+            I use RxJS to combine API responses and NgRx for application state
+            management.
+          </dd>
+          <dt>JavaScript & React</dt>
+          <dd>
+            I work with component-based interfaces and reusable validation
+            rules.
+          </dd>
+          <dt>Angular Material & Bootstrap</dt>
+          <dd>
+            I use component libraries and responsive layout tools to keep
+            screens consistent.
+          </dd>
+        </dl>
+      </article>
+      <article>
+        <h3>Architecture & performance</h3>
+        <dl>
+          <dt>Nx & micro-frontends</dt>
+          <dd>
+            Two applications share services, headers, grids and themes through a
+            common workspace.
+          </dd>
+          <dt>Signals & change detection</dt>
+          <dd>
+            I helped introduce Angular Signals and zoneless change detection
+            during the Angular 21 migration.
+          </dd>
+          <dt>Loading & rendering</dt>
+          <dd>
+            My toolkit includes lazy loading, code splitting, caching and OnPush
+            change detection.
+          </dd>
+        </dl>
+      </article>
+      <article>
+        <h3>Backend & data</h3>
+        <dl>
+          <dt>REST APIs & JWT</dt>
+          <dd>
+            I connect web interfaces to authenticated services and present
+            related records together.
+          </dd>
+          <dt>Node.js, Express & MongoDB</dt>
+          <dd>
+            At Liya I contributed to services that stored and retrieved data for
+            single-page applications.
+          </dd>
+          <dt>Spring Boot & MySQL</dt>
+          <dd>
+            My backend experience also includes Java services and relational
+            data.
+          </dd>
+        </dl>
+      </article>
+      <article>
+        <h3>Testing & delivery</h3>
+        <dl>
+          <dt>Jasmine, Karma & Jest</dt>
+          <dd>
+            Unit testing for component logic, services and validation rules.
+          </dd>
+          <dt>Cypress</dt>
+          <dd>End-to-end testing of workflows across multiple screens.</dd>
+          <dt>GitLab & Jenkins</dt>
+          <dd>
+            I supported releases at Citi and investigated production defects
+            with QA and backend engineers.
+          </dd>
+        </dl>
+      </article>
+      <article>
+        <h3>AI & collaboration</h3>
+        <dl>
+          <dt>GitHub Copilot</dt>
+          <dd>I used Copilot to help with Angular migration work.</dd>
+          <dt>ChatGPT</dt>
+          <dd>
+            I use debugging prompts to explore possible explanations for
+            unexpected UI behavior.
+          </dd>
+          <dt>Team practices</dt>
+          <dd>
+            I mentor developers and collaborate across engineering and QA in
+            Agile teams.
+          </dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+  <section id="education">
+    <small>Education</small>
+    <h2>Academic background</h2>
+    <div class="grid">
+      <article>
+        <small>2020 – 2022</small>
+        <h3>M.S. in Software Development</h3>
+        Maharishi International University
+      </article>
+      <article>
+        <small>2016</small>
+        <h3>B.S. in Computer Science</h3>
+        Eritrea Institute of Technology
+      </article>
+    </div>
+  </section>
+  <section id="contact" class="grid">
+    <div>
+      <small>Contact</small>
+      <h2>Let’s <span>talk.</span></h2>
+      <p>
+        I’m open to senior Angular and frontend roles, including remote work and
+        hybrid opportunities in New Jersey.
+      </p>
+      <a href="mailto:luwamasmelash202&#64;gmail.com"
+        >luwamasmelash202&#64;gmail.com ↗</a
+      >
+      <p>
+        <a href="https://www.linkedin.com/in/luwam-asmelash-a34a92229/"
+          >LinkedIn ↗</a
+        >
+      </p>
+    </div>
+    <form id="email" [formGroup]="contact" (ngSubmit)="draft()">
+      <label
+        >Name<input formControlName="sender" autocomplete="name" required />
+      </label>
+      <label
+        >Email<input
+          formControlName="reply"
+          type="email"
+          autocomplete="email"
+          required
+        />
+      </label>
+      <label
+        >Message<textarea
+          formControlName="message"
+          rows="4"
+          required
+        ></textarea>
+      </label>
+      @if(contact.invalid && contact.touched){
+      <p role="status">Enter your name, a valid email and a message.</p>
+      }<button class="primary">Open email draft ↗</button>
+    </form>
+  </section>
+</main>
+<footer>
+  © 2026 Luwam Asmelash<a href="source/styles.css" download>Download CSS ↓</a>
+  <a routerLink="/" fragment="home">Back to top ↑</a>
+</footer>
