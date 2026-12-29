@@ -1,49 +1,19 @@
-# Luwam Asmelash — Angular 21 portfolio
+# Luwam Asmelash | Angular 21
 
-## 1. Run on your Mac
+Use Node 24. Run npm ci, npm test, npm run build and npm start. Visit http://localhost:4200/dashboard.
 
-Install Node.js 24 and VS Code. Unzip the archive, then open the folder containing package.json in VS Code. Use Terminal → New Terminal.
+## Engineering decisions
 
-```sh
-node -v
-npm ci
-npm start
-```
+The four Citi case studies describe professional experience. The dashboard is an independent illustration using fictional data. It does not contain internal code or connect to a financial system.
 
-Open http://localhost:4200. Keep the terminal running. Press Control+C to stop. No global Angular CLI is required.
+- src/app/projects.ts supplies both the cards and case study routes.
+- src/app/dashboard.ts holds immutable row updates in a signal. Filtered rows determine totals, chart scaling and the report. A row can leave the below-forecast view when it meets its target. Invalid rows remain visible for correction.
+- src/app/finance.ts validates imports before replacing the table. Excel files are parsed locally on demand. Use the public/sample.xlsx template with up to 100 fictional projects and whole dollar amounts. CSV exports are reports with an extra variance column.
+- npm test runs the finance and priority rules. Check phone and desktop layouts, workbook import, negative inputs, reset and CSV download before release.
+- The contact form opens the visitor's email app. No server keys are needed.
 
-## 2. Make your first edits
+## Update your existing repository
 
-1. In src/app/home.html change the introduction beneath Senior Angular Developer. Save and check the page.
-2. In src/styles.css change the .primary background. Try #a9f7df. Check the result on a narrow screen.
-3. In src/app/projects.ts edit a project's lead. Both the homepage and project page use it. Keep the original slugs to preserve links.
-4. In src/app/priority-demo.ts find the sample array. Try [1, 2, 3], then [1, 1, 23]. The signal recomputes messages using src/app/priority.ts.
-5. In src/main.ts review the lazy-loaded routes. Follow the index input in src/app/project.ts to see how each case study is selected.
-6. Review the public PDF, contact details, employment dates and project descriptions before sharing. The email form opens a draft in the visitor's mail app. It has no server. The projects describe work at Citi. The sample priorities are fictional.
+Back up local edits first. If using the patch, put it in Downloads and run git apply --check ~/Downloads/Portfolio-Review.patch from the repository root. If successful run git apply ~/Downloads/Portfolio-Review.patch. Alternatively copy the extracted project contents into your existing repository, preserving .git. Use only one method.
 
-## 3. Check and push
-
-Run npm test and npm run build. In GitHub create an empty repository named luwam-portfolio. A private repository can keep your source private. Replace YOUR-USERNAME below.
-
-```sh
-git init
-git add .
-git commit -m "Build Angular portfolio"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/luwam-portfolio.git
-git push -u origin main
-```
-
-## 4. Deploy
-
-Open https://vercel.com/new and import the repository. Use the folder containing angular.json as the root. Select Angular and Node 24. The included vercel.json sets npm run build, dist/portfolio/browser and a rewrite for project links. Deploy and copy the production domain. In a private window check the homepage, resume download, menu, email draft and a direct refresh on /projects/financial-imports.
-
-## 5. Add the verified link to your résumé
-
-In Word add Portfolio next to LinkedIn. Select Portfolio, press Command+K, paste the full production URL and export a PDF. Test the link. To update the downloadable copy, save a phone-free PDF as public/Luwam-Asmelash.pdf. Commit and push changes.
-
-```sh
-git add .
-git commit -m "Update portfolio and resume"
-git push
-```
+Verify dates in src/app/home.html and public/Luwam-Asmelash.pdf. Run the commands above, then review git status. Commit and push the changes to your connected branch. Vercel uses dist/portfolio/browser. Check /dashboard and a direct project link after deployment.

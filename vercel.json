@@ -1,5 +1,8 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist/portfolio/browser",
-  "rewrites": [{ "source": "/projects/:slug", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/dashboard", "destination": "/index.html" },
+    { "source": "/projects/:slug", "destination": "/index.html" }
+  ]
 }

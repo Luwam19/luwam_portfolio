@@ -1,0 +1,98 @@
+<header>
+  <nav>
+    <a routerLink="/"><b>LA</b>Luwam Asmelash</a
+    ><a routerLink="/" fragment="projects">← All projects</a>
+  </nav>
+</header>
+<main class="case dash">
+  <small>Angular 21 / Independent demo</small>
+  <h1>Investment <span>performance</span></h1>
+  <p>
+    Compare expected benefits with actual results in whole US dollars. Edit the
+    fictional figures below or
+    <a href="sample.xlsx" download>download the Excel sample ↓</a>, change it
+    and import it here.
+  </p>
+  <article>
+    <label
+      >Import Excel (.xlsx)<input
+        type="file"
+        accept=".xlsx"
+        [disabled]="busy()"
+        (change)="upload(file)"
+        #file
+    /></label>
+    <p>
+      Use sample data only. Files stay in your browser. A successful import
+      replaces the table.
+    </p>
+    <div role="status">{{busy()?'Reading workbook…':message()}}</div>
+    <div class="actions">
+      <button
+        [disabled]="busy()"
+        [attr.aria-pressed]="filter()"
+        (click)="filter.set(!filter())"
+      >
+        {{filter()?'Show all projects':'Below forecast only'}}</button
+      ><button [disabled]="busy()" (click)="reset()">Reset</button>
+    </div>
+    <div aria-live="polite">
+      @if(summary();as s){
+      <div class="totals">
+        @for(item of ['Forecast','Actual','Variance'];track item){
+        <div>
+          {{item}}<strong
+            >{{[s.forecast,s.actual,s.variance][$index]|currency:'USD':'symbol':'1.0-0'}}</strong
+          >
+        </div>
+        }
+      </div>
+      } @else{
+      <p>Correct invalid amounts to see totals and export.</p>
+      }
+    </div>
+    @for(r of visible();track r.name){
+    <div class="record">
+      <h3>{{r.name}}</h3>
+      @for(k of fields;track k){
+      <label
+        >{{k==='forecast'?'Forecast':'Actual'}}<input
+          type="number"
+          [disabled]="busy()"
+          min="0"
+          max="1000000000"
+          [attr.aria-label]="r.name+' '+k"
+          [attr.aria-invalid]="!amount(r[k])"
+          [ngModel]="r[k]"
+          (ngModelChange)="edit(r,k,$event)"
+      /></label>
+      @if(!amount(r[k])){
+      <div role="alert">Enter whole dollars from 0 to 1 billion.</div>
+      } @else{
+      <div class="track" aria-hidden="true">
+        <div
+          [class.actual]="k==='actual'"
+          [style.width.%]="100*(r[k]||0)/max()"
+        ></div>
+      </div>
+      } }
+    </div>
+    }@empty{
+    <p>No projects below forecast.</p>
+    }
+    <button
+      class="primary"
+      [disabled]="busy()||!summary()||!visible().length"
+      (click)="export()"
+    >
+      Export visible rows ↓ CSV
+    </button>
+  </article>
+  <p>
+    Angular Signals recalculate the chart, totals and report from the same rows.
+    The Excel reader loads only when you import a file.
+  </p>
+  <a href="https://github.com/Luwam19/luwam_portfolio/tree/main/src/app"
+    >Browse the source ↗</a
+  >
+</main>

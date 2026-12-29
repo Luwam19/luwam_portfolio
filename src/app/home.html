@@ -1,3 +1,4 @@
+<a class="skip" href="#content">Skip to content</a>
 <header>
   <nav>
     <a routerLink="/" fragment="home"> <b>LA</b>Luwam Asmelash</a>
@@ -16,7 +17,7 @@
       (click)="open.set(false)"
     >
       <a routerLink="/" fragment="about">About</a>
-      <a routerLink="/" fragment="ai">AI Engineering</a>
+      <a routerLink="/" fragment="ai">AI tools</a>
       <a routerLink="/" fragment="projects">Projects</a>
       <a routerLink="/" fragment="experience">Experience</a>
       <a routerLink="/" fragment="skills">Skills</a>
@@ -26,7 +27,7 @@
     <a class="btn" href="Luwam-Asmelash.pdf" target="_blank">Résumé ↗</a>
   </nav>
 </header>
-<main>
+<main id="content">
   <section id="home">
     <div class="hero">
       <div class="intro">
@@ -37,16 +38,14 @@
           Luwam<br />
           <span>Asmelash</span>
         </h1>
-        <div class="role">Senior Angular Developer</div>
+        <div class="role">Senior Angular UI Developer</div>
         <p>
-          I build Angular applications for investment teams at Citi. My work
-          helps reviewers catch mistakes in spreadsheets, rank requests and
-          track financial results.
+          I’ve spent 8+ years building web applications. At Citi, I used Angular
+          and TypeScript to modernize financial tools, automate investment
+          rankings and bring forecasts and actual results into one view.
         </p>
         <div class="actions">
-          <a class="btn primary" routerLink="/" fragment="projects"
-            >View projects ↓</a
-          >
+          <a class="btn primary" routerLink="/dashboard">Try the dashboard ↗</a>
           <a class="btn" download href="Luwam-Asmelash.pdf"
             >Download résumé ↓</a
           >
@@ -54,16 +53,18 @@
             class="btn"
             href="https://www.linkedin.com/in/luwam-asmelash-a34a92229/"
             >LinkedIn ↗</a
+          ><a class="btn" href="https://github.com/Luwam19/luwam_portfolio"
+            >GitHub ↗</a
           >
         </div>
         <canvas artwork aria-hidden="true"> </canvas>
       </div>
     </div>
     <div class="stats">
-      <div><strong>7+</strong>Years in development</div>
-      <div><strong>2</strong>Micro-frontends</div>
-      <div><strong>19 → 21</strong>Angular migration</div>
-      <div><strong>31 → 36</strong>AG Grid upgrade</div>
+      <div><strong>8+</strong>Years in development</div>
+      <div><strong>2</strong>Apps sharing one UI library</div>
+      <div><strong>Auto-ranking</strong>Replaced manual renumbering</div>
+      <div><strong>Inline checks</strong>Catch errors before submission</div>
     </div>
   </section>
   <section id="about" class="grid">
@@ -87,33 +88,23 @@
       </p>
     </div>
   </section>
-  <section id="ai">
-    <small>AI engineering</small>
-    <h2>Where I use <span>AI.</span></h2>
-    <div class="grid">
-      <article>
-        <small>01 / GitHub Copilot</small>
-        <h3>Angular migration</h3>
-        <p>
-          I used Copilot during the move from Angular 19 to 21. One part of my
-          work was resolving strict template errors, where a value in a
-          component didn’t match what the template expected.
-        </p>
-      </article>
-      <article>
-        <small>02 / ChatGPT</small>
-        <h3>Debugging</h3>
-        <p>
-          I use ChatGPT to think through possible causes of a bug. For example,
-          when a grid header shifts after an upgrade, is the issue in the theme,
-          a CSS override or the component itself?
-        </p>
-      </article>
-    </div>
-  </section>
   <section id="projects">
-    <small>Projects / Citi Bank</small>
+    <small>Independent demo & Citi case studies</small>
     <h2>Selected <span>work.</span></h2>
+    <article class="spot">
+      <small>Interactive demo · Fictional data</small>
+      <h3>Investment performance dashboard</h3>
+      <p>
+        Change a forecast, import a spreadsheet or filter underperforming
+        projects. The chart and totals update as you edit.
+      </p>
+      <div class="actions">
+        <a class="btn primary" routerLink="/dashboard">Open dashboard ↗</a
+        ><a href="https://github.com/Luwam19/luwam_portfolio/tree/main/src/app"
+          >View Angular source ↗</a
+        >
+      </div>
+    </article>
     <div class="grid">
       @for (p of projects;track p.slug){
       <article>
@@ -121,7 +112,7 @@
         <h3>{{p.title}}</h3>
         <p>{{p.lead}}</p>
         <div class="tags">@for(tag of p.tags;track tag){<em>{{tag}}</em>}</div>
-        <a [routerLink]="['/projects',p.slug]">Explore project ↗</a>
+        <a [routerLink]="['/projects',p.slug]">Read case study ↗</a>
       </article>
       }
     </div>
@@ -135,7 +126,7 @@
       <p>
         I build investment management tools and work with QA and backend
         engineers to resolve production issues and support releases through
-        GitLab and Jenkins.
+        GitLab and Jenkins. I also review UI designs for feasibility and give code review feedback on readability and component reuse.
       </p>
       <ul>
         <li>
@@ -147,8 +138,9 @@
           scope.
         </li>
         <li>
-          Helped upgrade Angular and AG Grid while preserving shared layouts and
-          themes.
+          Resolved strict template errors during the Angular 19 to 21 migration
+          and restored shared grid themes and header alignment after upgrading
+          AG Grid from 31 to 36.
         </li>
       </ul>
       <div class="tags">
@@ -184,130 +176,70 @@
   </section>
   <section id="skills">
     <small>Technical skills</small>
-    <h2>Tools I use <span>in practice.</span></h2>
+    <h2>Engineering <span>expertise.</span></h2>
     <div class="grid">
       <article>
-        <h3>HTML & CSS</h3>
-        <dl>
-          <dt>HTML5 & CSS3</dt>
-          <dd>
-            I translated design specifications into reusable layouts for desktop
-            and mobile browsers at Liya.
-          </dd>
-          <dt>Responsive design</dt>
-          <dd>
-            I adapt spacing and layout as the viewport changes. This portfolio
-            uses CSS Grid, Flexbox and fluid type.
-          </dd>
-          <dt>AG Grid themes</dt>
-          <dd>
-            I corrected header alignment and theme issues during Citi’s upgrade
-            from AG Grid 31 to 36.
-          </dd>
-          <dt>Accessibility</dt>
-          <dd>
-            I work with WCAG 2.1 guidelines and build forms that explain how to
-            correct invalid entries.
-          </dd>
-        </dl>
+        <h3>Angular & TypeScript</h3>
+        <p>
+          Angular 21, Signals, RxJS, NgRx and Reactive Forms for data-heavy
+          applications.
+        </p>
       </article>
       <article>
-        <h3>Frontend development</h3>
-        <dl>
-          <dt>Angular 21 & TypeScript</dt>
-          <dd>
-            I build typed components, services and multi-step forms for
-            investment teams.
-          </dd>
-          <dt>RxJS & NgRx</dt>
-          <dd>
-            I use RxJS to combine API responses and NgRx for application state
-            management.
-          </dd>
-          <dt>JavaScript & React</dt>
-          <dd>
-            I work with component-based interfaces and reusable validation
-            rules.
-          </dd>
-          <dt>Angular Material & Bootstrap</dt>
-          <dd>
-            I use component libraries and responsive layout tools to keep
-            screens consistent.
-          </dd>
-        </dl>
+        <h3>Enterprise architecture</h3>
+        <p>
+          Nx monorepos, shared services, standalone components and
+          micro-frontends.
+        </p>
       </article>
       <article>
-        <h3>Architecture & performance</h3>
-        <dl>
-          <dt>Nx & micro-frontends</dt>
-          <dd>
-            Two applications share services, headers, grids and themes through a
-            common workspace.
-          </dd>
-          <dt>Signals & change detection</dt>
-          <dd>
-            I helped introduce Angular Signals and zoneless change detection
-            during the Angular 21 migration.
-          </dd>
-          <dt>Loading & rendering</dt>
-          <dd>
-            My toolkit includes lazy loading, code splitting, caching and OnPush
-            change detection.
-          </dd>
-        </dl>
+        <h3>Performance & quality</h3>
+        <p>
+          OnPush, lazy loading and code splitting. Unit and end-to-end testing
+          with Jest, Jasmine and Cypress.
+        </p>
+      </article>
+      <article>
+        <h3>Accessible interfaces</h3>
+        <p>
+          HTML5, CSS Grid, Flexbox, Angular Material, Angular CDK, Bootstrap and AG Grid, with WCAG 2.1
+          accessibility practices.
+        </p>
       </article>
       <article>
         <h3>Backend & data</h3>
-        <dl>
-          <dt>REST APIs & JWT</dt>
-          <dd>
-            I connect web interfaces to authenticated services and present
-            related records together.
-          </dd>
-          <dt>Node.js, Express & MongoDB</dt>
-          <dd>
-            At Liya I contributed to services that stored and retrieved data for
-            single-page applications.
-          </dd>
-          <dt>Spring Boot & MySQL</dt>
-          <dd>
-            My backend experience also includes Java services and relational
-            data.
-          </dd>
-        </dl>
+        <p>REST APIs, Node.js, Express, OAuth 2.0, OpenID Connect, JWT and MongoDB.</p>
       </article>
       <article>
-        <h3>Testing & delivery</h3>
-        <dl>
-          <dt>Jasmine, Karma & Jest</dt>
-          <dd>
-            Unit testing for component logic, services and validation rules.
-          </dd>
-          <dt>Cypress</dt>
-          <dd>End-to-end testing of workflows across multiple screens.</dd>
-          <dt>GitLab & Jenkins</dt>
-          <dd>
-            I supported releases at Citi and investigated production defects
-            with QA and backend engineers.
-          </dd>
-        </dl>
+        <h3>Delivery & collaboration</h3>
+        <p>
+          GitLab, Jenkins, CI/CD, peer code reviews, developer mentoring and production
+          debugging with QA teams.
+        </p>
+      </article>
+    </div>
+  </section>
+  <section id="ai">
+    <small>Development workflow</small>
+    <h2>AI-assisted <span>software development.</span></h2>
+    <div class="grid">
+      <article>
+        <small>01 / GitHub Copilot</small>
+        <h3>Angular migration</h3>
+        <p>
+          I used Copilot during the move from Angular 19 to 21. One part of my
+          work was resolving strict template errors, where a value in a
+          component didn’t match what the template expected.
+        </p>
       </article>
       <article>
-        <h3>AI & collaboration</h3>
-        <dl>
-          <dt>GitHub Copilot</dt>
-          <dd>I used Copilot to help with Angular migration work.</dd>
-          <dt>ChatGPT</dt>
-          <dd>
-            I use debugging prompts to explore possible explanations for
-            unexpected UI behavior.
-          </dd>
-          <dt>Team practices</dt>
-          <dd>
-            I mentor developers and collaborate across engineering and QA in
-            Agile teams.
-          </dd>
-        </dl>
+        <small>02 / ChatGPT</small>
+        <h3>Debugging</h3>
+        <p>
+          I use ChatGPT to think through possible causes of a bug. For example,
+          when a grid header shifts after an upgrade, is the issue in the theme,
+          a CSS override or the component itself?
+        </p>
       </article>
     </div>
   </section>
@@ -370,6 +302,8 @@
   </section>
 </main>
 <footer>
-  © 2026 Luwam Asmelash<a href="source/styles.css" download>Download CSS ↓</a>
+  © 2026 Luwam Asmelash<a href="https://github.com/Luwam19/luwam_portfolio"
+    >GitHub ↗</a
+  >
   <a routerLink="/" fragment="home">Back to top ↑</a>
 </footer>

@@ -12,6 +12,8 @@
   <p class="lead">{{p.lead}}</p>
   <h2>The challenge</h2>
   <p>{{p.challenge}}</p>
+  <h2>Technical decisions</h2>
+  <p>{{p.architecture}}</p>
   <h2>My contribution</h2>
   <p>{{p.solution}}</p>
   <ol>
@@ -21,7 +23,11 @@
   </ol>
   <h2>What changed</h2>
   <p>{{p.outcome}}</p>
-  @if(p.slug==='financial-imports'){<app-priority-demo />}
+  @if(p.slug==='financial-imports'){<app-priority-demo />} @if(index()<2){<a
+    class="btn"
+    routerLink="/dashboard"
+    >Try the independent dashboard ↗</a
+  >}
   <div class="actions">
     <a routerLink="/" fragment="projects">← Projects</a
     ><a class="btn" [routerLink]="['/projects',next().slug]"

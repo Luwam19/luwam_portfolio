@@ -22,7 +22,13 @@ bootstrapApplication(App, {
         {
           path: "",
           component: Home,
-          title: "Luwam Asmelash | Senior Angular Developer",
+          title: "Luwam Asmelash | Senior Angular UI Developer",
+        },
+        {
+          path: "dashboard",
+          title: "Investment dashboard | Luwam Asmelash",
+          loadComponent: () =>
+            import("./app/dashboard").then((m) => m.Dashboard),
         },
         ...projects.map((project, index) => ({
           path: "projects/" + project.slug,

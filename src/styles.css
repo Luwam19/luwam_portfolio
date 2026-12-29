@@ -847,3 +847,88 @@ dd {
 }
 
 /* Add your own styles below */
+.skip {
+  position: fixed;
+  top: -100px;
+  z-index: 10;
+  background: #071315;
+  padding: 12px;
+}
+.skip:focus {
+  top: 0;
+}
+:focus-visible {
+  outline: 3px solid #a3fada;
+  outline-offset: 4px;
+}
+.spot {
+  margin: 0 0 24px;
+  background: linear-gradient(115deg, #133b35, #0d2025);
+}
+.stats strong {
+  font-size: clamp(21px, 2.2vw, 31px);
+}
+.dash a:not(nav a) {
+  text-decoration: underline;
+  color: #95efcc;
+}
+.dash input {
+  width: 48%;
+  min-width: 0;
+}
+.dash label {
+  flex-wrap: wrap;
+}
+.dash input[type="file"] {
+  width: 100%;
+  margin-top: 12px;
+}
+.dash .actions {
+  margin: 20px 0;
+}
+.record {
+  padding: 8px 0 24px;
+  border-top: 1px solid #ffffff26;
+}
+.track {
+  height: 9px;
+  border-radius: 6px;
+  background: #ffffff12;
+  overflow: hidden;
+}
+.track div {
+  height: 100%;
+  background: #abafff;
+}
+.track .actual {
+  background: #84efc4;
+}
+.totals {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+.totals strong {
+  display: block;
+  font-size: clamp(18px, 2vw, 24px);
+  color: #94f3ce;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+[role="alert"] {
+  color: #ffc0ad;
+}
+@media (max-width: 600px) {
+  .dash h1 {
+    font-size: 10vw;
+  }
+  .case h1 {
+    overflow-wrap: anywhere;
+  }
+  .intro .role {
+    font-size: 16px;
+  }
+}

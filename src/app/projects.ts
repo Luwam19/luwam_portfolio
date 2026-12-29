@@ -1,5 +1,7 @@
 export const projects = [
   {
+    architecture:
+      "A range check needs one cell. Duplicate detection needs the entire batch. I used inline feedback in AG Grid so reviewers could correct individual entries while keeping the rest of the import intact.",
     slug: "financial-imports",
     title: "Financial data imports",
     lead: "I built Excel paste and bulk import features that flag duplicates and out-of-range values before submission.",
@@ -17,6 +19,8 @@ export const projects = [
     tags: ["AG Grid 36", "Angular", "TypeScript", "Excel"],
   },
   {
+    architecture:
+      "The request is the common context for benefits and approvals. I combined REST responses with RxJS so reviewers could compare year-to-date results with the forecast without reopening the request.",
     slug: "benefits-tracking",
     title: "Benefits tracking",
     lead: "I brought projected benefits, actual results and approval status into the investment request so reviewers could compare them in one place.",
@@ -34,6 +38,8 @@ export const projects = [
     tags: ["Angular", "RxJS", "REST APIs", "TypeScript"],
   },
   {
+    architecture:
+      "I used Angular Reactive Forms to validate related fields together. A change to an approval response determines whether the comment is required, while date validation depends on both ends of the range.",
     slug: "approval-workflows",
     title: "Approval workflows",
     lead: "I built multi-step forms that check date ranges and ask for supporting comments when an approval response requires them.",
@@ -51,6 +57,8 @@ export const projects = [
     tags: ["Reactive Forms", "Angular", "TypeScript"],
   },
   {
+    architecture:
+      "I put shared headers, themes and grids in an Nx library. Sharing those components reduces duplicate fixes, but changes to a shared grid need to work in both applications.",
     slug: "shared-components",
     title: "Shared UI components",
     lead: "I designed reusable grids, headers, themes and Angular services for two applications in one Nx workspace.",
